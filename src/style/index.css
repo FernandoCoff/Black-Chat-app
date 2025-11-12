@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-customize-1: #282142;
+  --color-customize-2: #8185b2;
+  --color-customize-3: #c8c8c8;
+}
+
+* {
+  font-family: 'Outfit', sans-serif, system-ui;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
