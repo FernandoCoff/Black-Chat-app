@@ -5,5 +5,3 @@ export interface UserProfile {
   profilePic: string
   bio: string
 }
-
-

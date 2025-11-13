@@ -59,7 +59,7 @@ const Sidebar = ({ selectedUser, setSelectedUser }: SidebarProps) => {
       <div className="flex flex-col">
         {userDummyData.map((user, index) => (
           <div
-              onClick={() => {setSelectedUser(user)}}
+            onClick={() => setSelectedUser(user)}
             key={index}
             className={`relative flex cursor-pointer items-center gap-2 rounded p-2 pl-4 max-sm:text-sm ${selectedUser?._id === user._id && 'bg-customize-1/50'}`}
           >
