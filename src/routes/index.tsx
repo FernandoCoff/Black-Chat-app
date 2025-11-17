@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Home from '../pages/Home'
 import SignIn from '../pages/Sign-in'
-import Register from '../pages/Register'
+import Profile from '../pages/Profile'
 
 function Router() {
   return (
@@ -9,7 +9,7 @@ function Router() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="sign-in" element={<SignIn />} />
-        <Route path="register" element={<Register />} />
+        <Route path="profile" element={<Profile />} />
       </Routes>
     </div>
   )

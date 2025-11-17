@@ -12,15 +12,13 @@ const ChatContainer = ({
   selectedUser,
   setSelectedUser,
 }: ChatContainerProps) => {
-
   const scrollEnd = useRef<HTMLDivElement>(null)
 
-  useEffect(()=>{
-    if(scrollEnd.current){
-      scrollEnd.current.scrollIntoView({behavior: 'smooth'})
+  useEffect(() => {
+    if (scrollEnd.current) {
+      scrollEnd.current.scrollIntoView({ behavior: 'smooth' })
     }
   }, [])
-
 
   return selectedUser ? (
     <div className="relative h-full overflow-scroll backdrop-blur-lg">
@@ -61,35 +59,58 @@ const ChatContainer = ({
               />
             ) : (
               <p
-                className={`mb-8 max-w-[200px] rounded-lg bg-violet-500/30 p-2 font-light break-all text-white md:text-sm
-                  ${message.senderId === '680f50e4f10f3cd28382ecf9' ? 'rounded-br-none' : 'rounded-bl-none'}`}
+                className={`mb-8 max-w-[200px] rounded-lg bg-violet-500/30 p-2 font-light break-all text-white md:text-sm ${message.senderId === '680f50e4f10f3cd28382ecf9' ? 'rounded-br-none' : 'rounded-bl-none'}`}
               >
                 {message.text}
               </p>
             )}
 
             <div className="text-center text-xs">
-              <img src={message.senderId === '680f50e4f10f3cd28382ecf9' ? assets.avatar_icon : assets.profile_martin} alt=""
-              className='w-7 rounded-full'/>
-              <p className='text-gray-500'>{formatMessageTime(message.createdAt)}</p>
+              <img
+                src={
+                  message.senderId === '680f50e4f10f3cd28382ecf9'
+                    ? assets.avatar_icon
+                    : assets.profile_martin
+                }
+                alt=""
+                className="w-7 rounded-full"
+              />
+              <p className="text-gray-500">
+                {formatMessageTime(message.createdAt)}
+              </p>
             </div>
           </div>
         ))}
         <div ref={scrollEnd}></div>
       </div>
       {/* Button Area */}
-      <div className="absolute bottom-0 left-0 right-0 flex items-center gap-3 p-3">
-        <div className="flex-1 flex items-center bg-gray-100/12 px-3 rounded-full">
-          <input type="text" placeholder="Enviar Mensagem"
-          className='flex-1 text-sm p-3 border-none rounded-lg outline-none text-white placeholder-gray-400'/>
-          <input type="file" id='image' accept='image/png, image/jpeg, image/jpg' hidden/>
-          <label htmlFor='image'>
-            <img src={assets.gallery_icon} alt="upload image button" className='w-5 mr-2 cursor-pointer' />
+      <div className="absolute right-0 bottom-0 left-0 flex items-center gap-3 p-3">
+        <div className="flex flex-1 items-center rounded-full bg-gray-100/12 px-3">
+          <input
+            type="text"
+            placeholder="Enviar Mensagem"
+            className="flex-1 rounded-lg border-none p-3 text-sm text-white placeholder-gray-400 outline-none"
+          />
+          <input
+            type="file"
+            id="image"
+            accept="image/png, image/jpeg, image/jpg"
+            hidden
+          />
+          <label htmlFor="image">
+            <img
+              src={assets.gallery_icon}
+              alt="upload image button"
+              className="mr-2 w-5 cursor-pointer"
+            />
           </label>
         </div>
-        <img src={assets.send_button} alt="send button" className="w-7 cursor-pointer" />
+        <img
+          src={assets.send_button}
+          alt="send button"
+          className="w-7 cursor-pointer"
+        />
       </div>
-
     </div>
   ) : (
     <div className="flex flex-col items-center justify-center gap-2 bg-white/10 text-gray-500 max-md:hidden">
